@@ -4,9 +4,11 @@
 name: Cache-Clean
 
 on:
+  # 2026-09-30 停用定时清理：本仓库已不再构建，缓存数为 0 时 `gh cache delete --all` 会以退出码 1 结束，
+  # 每周一都会产生一次失败的 run 和失败通知。需要清理缓存时手动触发本 workflow 即可。
   #自动清理：每周一早上4点
-  schedule:
-    - cron: 0 20 * * 0
+  # schedule:
+  #   - cron: 0 20 * * 0
   #手动清理
   workflow_dispatch:
 
@@ -23,4 +25,4 @@ jobs:
         uses: actions/checkout@main
 
       - name: Cache Clean
-        run: gh cache delete --all
+        run: gh cache delete --all --succeed-on-no-caches
