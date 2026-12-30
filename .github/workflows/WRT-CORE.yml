@@ -159,6 +159,9 @@ jobs:
           # 加入 iStore 应用商店 feed（编译期集成）
           echo 'src-git istore https://github.com/linkease/istore;main' >> feeds.conf.default
 
+          # 移除未使用的 video 源（避免其 qt5base Kconfig 循环依赖污染 .config）
+          sed -i '/src-git video /d' feeds.conf.default
+
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
@@ -183,14 +186,21 @@ jobs:
 
           make defconfig -j$(nproc)
           # 防呆校验：确保关键 Wi-Fi / USB 网卡 / 插件包未被 Kconfig 静默丢弃
-          for SYM in kmod-mt76x2u usb-modeswitch kmod-ath11k kmod-ath11k-ahb wpad-openssl luci-app-openclash luci-theme-argon; do
+          for SYM in kmod-mt76x2u usb-modeswitch kmod-ath11k kmod-ath11k-ahb wpad-openssl luci-app-openclash luci-theme-argon curl ca-bundle dnsmasq-full ip-full kmod-tun ruby ruby-yaml unzip; do
             if ! grep -q "^CONFIG_PACKAGE_${SYM}=y" ./.config; then
               echo "FATAL: CONFIG_PACKAGE_${SYM}=y missing from .config after defconfig!"
               grep -i "${SYM}" ./.config || true
               exit 1
             fi
           done
-          echo "All key CONFIG_PACKAGE symbols verified present in .config"
+          # 校验 feeds 软链接仍然存在（防止误执行 feeds uninstall -a 清空 package/feeds）
+          for LINK in package/feeds/packages/curl/Makefile package/feeds/packages/ruby/Makefile package/feeds/luci/luci-base/Makefile; do
+            if [ ! -f "$LINK" ]; then
+              echo "FATAL: feed package symlink missing: $LINK"
+              exit 1
+            fi
+          done
+          echo "All key CONFIG_PACKAGE symbols and feed symlinks verified"
           make clean -j$(nproc)
 
       - name: Download Packages
