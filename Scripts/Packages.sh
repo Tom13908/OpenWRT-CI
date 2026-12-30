@@ -139,3 +139,9 @@ if [ ! -f ./libs/libffi/Makefile ]; then
     echo "Fixed missing base package: package/libs/libffi"
 fi
 
+#修复 lynx 未声明 libzstd 依赖（staging 中检测到 libzstd 自动链接导致打包检查失败）
+LYNX_MK="../feeds/packages/net/lynx/Makefile"
+if [ -f "$LYNX_MK" ] && ! grep -q "DEPENDS:=.*libzstd" "$LYNX_MK"; then
+    sed -i 's|\(DEPENDS:=+libncursesw +zlib +libopenssl +ca-bundle\)|\1 +libzstd|' "$LYNX_MK"
+    echo "Patched lynx Makefile DEPENDS with +libzstd"
+fi
