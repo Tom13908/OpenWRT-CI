@@ -176,7 +176,7 @@ jobs:
 
           make defconfig -j$(nproc)
           # 白名单：USB 网卡与基础功能必须启用
-          for SYM in kmod-mt76x2u usb-modeswitch wpad-openssl curl ca-bundle dnsmasq-full ip-full kmod-tun; do
+          for SYM in kmod-mt76x2u usb-modeswitch kmod-sched-bpf wpad-openssl curl ca-bundle dnsmasq-full ip-full kmod-tun; do
             if ! grep -q "^CONFIG_PACKAGE_${SYM}=y" ./.config; then
               echo "FATAL: CONFIG_PACKAGE_${SYM}=y missing from .config after defconfig!"
               grep -i "${SYM}" ./.config || true

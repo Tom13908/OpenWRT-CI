@@ -45,3 +45,6 @@ CONFIG_PACKAGE_usb-modeswitch=y
 #----- 禁用 defconfig 默认偷启的 FullCone 插件，保持 NAT 行为与当前 ROM 一致 -----
 CONFIG_PACKAGE_fullconenat-sonic=n
 CONFIG_PACKAGE_luci-app-fullconenat-sonic=n
+
+#----- eBPF 流量分类与动作模块 -----
+CONFIG_PACKAGE_kmod-sched-bpf=y
