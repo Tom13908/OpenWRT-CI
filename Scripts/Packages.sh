@@ -49,7 +49,7 @@ UPDATE_PACKAGE() {
 # UPDATE_PACKAGE "包名" "项目地址" "项目分支" "pkg/name，可选，pkg为从大杂烩中单独提取包名插件；name为重命名为包名"
 # 精简版：不克隆任何第三方插件/主题，保持最小构建。
 # 如需某插件，取消对应行注释并在 Config/ 里勾选即可。
-UPDATE_PACKAGE "argon" "sbwml/luci-theme-argon" "openwrt-25.12"
+# UPDATE_PACKAGE "argon" "sbwml/luci-theme-argon" "openwrt-25.12"
 # UPDATE_PACKAGE "aurora" "eamonxg/luci-theme-aurora" "master"
 # UPDATE_PACKAGE "aurora-config" "eamonxg/luci-app-aurora-config" "master"
 # UPDATE_PACKAGE "kucat" "sirpdboy/luci-theme-kucat" "master"
@@ -60,7 +60,7 @@ UPDATE_PACKAGE "argon" "sbwml/luci-theme-argon" "openwrt-25.12"
 
 # UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 # UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
-UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
+# UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "dev" "pkg"
 # UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
 # UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
 
@@ -137,11 +137,4 @@ if [ ! -f ./libs/libffi/Makefile ]; then
     mkdir -p ./libs/libffi
     cp -f "$GITHUB_WORKSPACE/BuildFix/libffi/Makefile" ./libs/libffi/Makefile
     echo "Fixed missing base package: package/libs/libffi"
-fi
-
-#修复 lynx 未声明 libzstd 依赖（staging 中检测到 libzstd 自动链接导致打包检查失败）
-LYNX_MK="../feeds/packages/net/lynx/Makefile"
-if [ -f "$LYNX_MK" ] && ! grep -q "DEPENDS:=.*libzstd" "$LYNX_MK"; then
-    sed -i 's|\(DEPENDS:=+libncursesw +zlib +libopenssl +ca-bundle\)|\1 +libzstd|' "$LYNX_MK"
-    echo "Patched lynx Makefile DEPENDS with +libzstd"
 fi
