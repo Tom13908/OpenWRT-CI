@@ -131,3 +131,18 @@ UPDATE_VERSION() {
 if [ -f "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh" ]; then
 	source "$GITHUB_WORKSPACE/Scripts/PRIVATE.sh"
 fi
+
+#补齐 VIKINGYFY 分支缺失的核心包 libffi（feed 中 glib2/ruby 依赖它）
+if [ ! -f ./libs/libffi/Makefile ]; then
+    mkdir -p ./libs/libffi
+    cp -f "$GITHUB_WORKSPACE/BuildFix/libffi/Makefile" ./libs/libffi/Makefile
+    echo "Fixed missing base package: package/libs/libffi"
+fi
+
+#移除 video feed（其 qt5base 存在 Kconfig 循环依赖，会导致 .config 丢包）
+if [ -d ../feeds/video ] || grep -q "src-git video " ../feeds.conf.default; then
+    sed -i '/src-git video /d' ../feeds.conf.default
+    (cd .. && ./scripts/feeds uninstall -a -p video >/dev/null 2>&1 || true)
+    rm -rf ../feeds/video ./feeds/video ../tmp
+    echo "Removed unused video feed to avoid qt5base Kconfig recursive dependency"
+fi
