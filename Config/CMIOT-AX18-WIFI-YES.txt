@@ -1,0 +1,47 @@
+CONFIG_TARGET_qualcommax=y
+CONFIG_TARGET_qualcommax_ipq60xx=y
+CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_cmiot_ax18=y
+
+# 原厂 IPQ6018 Wi-Fi
+CONFIG_PACKAGE_ipq-wifi-cmiot_ax18=y
+CONFIG_PACKAGE_kmod-ath11k=y
+CONFIG_PACKAGE_kmod-ath11k-ahb=y
+CONFIG_PACKAGE_ath11k-firmware-ipq6018=y
+CONFIG_PACKAGE_wpad-openssl=y
+CONFIG_PACKAGE_iw=y
+
+# USB 无线网卡 MT7612U（水星 UD13）+ 自动弹光盘切换
+CONFIG_PACKAGE_kmod-mt76x2u=y
+CONFIG_PACKAGE_usb-modeswitch=y
+
+# ZRAM 与原有维护插件
+CONFIG_PACKAGE_kmod-zram=y
+CONFIG_PACKAGE_zram-swap=y
+CONFIG_PACKAGE_luci-app-store=y
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-app-commands=y
+CONFIG_PACKAGE_luci-app-package-manager=y
+CONFIG_PACKAGE_luci-app-ttyd=y
+
+# 原 overlay 后装的 apk 软件包全部编进固件
+CONFIG_PACKAGE_luci-app-openclash=y
+CONFIG_PACKAGE_luci-theme-argon=y
+CONFIG_PACKAGE_luci-app-argon-config=y
+CONFIG_PACKAGE_luci-i18n-argon-config-zh-cn=y
+CONFIG_PACKAGE_luci-compat=y
+CONFIG_PACKAGE_bash=y
+CONFIG_PACKAGE_ruby=y
+CONFIG_PACKAGE_ruby-yaml=y
+CONFIG_PACKAGE_ruby-bigdecimal=y
+CONFIG_PACKAGE_ruby-date=y
+CONFIG_PACKAGE_ruby-digest=y
+CONFIG_PACKAGE_ruby-enc=y
+CONFIG_PACKAGE_ruby-pstore=y
+CONFIG_PACKAGE_ruby-psych=y
+CONFIG_PACKAGE_ruby-stringio=y
+CONFIG_PACKAGE_libyaml=y
+CONFIG_PACKAGE_libreadline8=y
+CONFIG_PACKAGE_ucode-mod-math=y
+CONFIG_PACKAGE_wget-ssl=y
+CONFIG_PACKAGE_unzip=y
+CONFIG_PACKAGE_lynx=y

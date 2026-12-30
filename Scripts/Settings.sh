@@ -62,3 +62,10 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
+
+#打包仓库根目录 files/ 预置文件到固件根文件系统
+if [ -d "$GITHUB_WORKSPACE/files" ]; then
+    mkdir -p ./files
+    cp -r "$GITHUB_WORKSPACE/files/." ./files/
+    echo "Copied repository files/ overlay into rootfs"
+fi
